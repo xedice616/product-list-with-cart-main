@@ -1,0 +1,500 @@
+/* ---------- Font and design tokens ---------- */
+@font-face {
+  font-family: "Red Hat Text";
+  /* WOFF2 is the same font, compressed; TTF is only a fallback */
+  src: url("./assets/fonts/RedHatText-VariableFont_wght.woff2") format("woff2"),
+    url("./assets/fonts/RedHatText-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --red: hsl(14, 86%, 42%);
+  --red-dark: hsl(14, 85%, 31%);
+  --rose-50: hsl(20, 50%, 98%);
+  --rose-100: hsl(13, 31%, 94%);
+  --rose-400: hsl(7, 20%, 60%);
+  --rose-500: hsl(12, 20%, 44%);
+  --rose-900: hsl(14, 65%, 9%);
+  --white: hsl(0, 0%, 100%);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-dialog: 0 1.5rem 3rem hsl(14, 65%, 9%, 0.2);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--rose-50);
+  color: var(--rose-900);
+  font-family: "Red Hat Text", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose-900);
+  outline-offset: 2px;
+}
+
+/* Headings that only receive focus from the script */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Page layout (mobile first) ---------- */
+.page {
+  display: grid;
+  gap: 2rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+
+.products__title {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.products__error {
+  margin-bottom: 1.5rem;
+  color: var(--red);
+}
+
+/* ---------- Product cards ---------- */
+.product-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.product-card__media {
+  position: relative;
+  /* room for the button that hangs over the image */
+  margin-bottom: 2.375rem;
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 327 / 212;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  outline: 2px solid transparent;
+  /* draw inside the image, so its size does not change */
+  outline-offset: -2px;
+}
+
+.product-card.is-selected .product-card__image {
+  outline-color: var(--red);
+}
+
+.add-button,
+.quantity {
+  position: absolute;
+  font-size: 0.875rem;
+  font-weight: 600;
+  left: 50%;
+  bottom: 0;
+  width: 10rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, 50%);
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--rose-400);
+  background: var(--white);
+  color: var(--rose-900);
+  white-space: nowrap;
+}
+
+.add-button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--red);
+  color: var(--white);
+}
+
+/* round buttons that contain only an icon */
+.quantity__button,
+.remove-button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.quantity__button {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--white);
+}
+
+.quantity__button:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -4px;
+}
+
+.quantity__icon,
+.remove-button__icon {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.quantity__button:hover .quantity__icon {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--red);
+}
+
+.product-card__category {
+  color: var(--rose-500);
+  font-size: 0.875rem;
+}
+
+.product-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.product-card__price {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ---------- Cart ---------- */
+.cart {
+  align-self: start;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+.cart__title {
+  margin-bottom: 1.25rem;
+  color: var(--red);
+  font-size: 1.5rem;
+}
+
+.cart__empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  color: var(--rose-500);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rose-100);
+}
+
+.item-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.item-details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.item-quantity {
+  min-width: 1.3125rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.item-unit-price,
+.item-subtotal {
+  color: var(--rose-500);
+}
+
+.item-subtotal {
+  font-weight: 600;
+}
+
+.remove-button {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-right: -0.375rem;
+  color: var(--rose-400);
+}
+
+.remove-button:hover {
+  color: var(--rose-900);
+}
+
+.cart__total,
+.order-summary__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.total-price {
+  font-size: 1.5rem;
+}
+
+.cart__total {
+  padding-top: 0.5rem;
+}
+
+.cart__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--rose-50);
+  font-size: 0.875rem;
+}
+
+.button-primary {
+  width: 100%;
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.button-primary:hover {
+  background: var(--red-dark);
+}
+
+/* ---------- Order dialog (bottom sheet on mobile) ---------- */
+.order-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100% - 4rem);
+  margin: auto 0 0;
+  padding: 2.5rem 1.5rem 1.5rem;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--white);
+  color: var(--rose-900);
+  box-shadow: var(--shadow-dialog);
+}
+
+.order-dialog::backdrop {
+  background: hsl(0, 0%, 0%, 0.5);
+}
+
+/* stop the page behind the dialog from scrolling */
+html:has(.order-dialog[open]) {
+  overflow: hidden;
+}
+
+.order-dialog__title {
+  margin-top: 1.5rem;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.order-dialog__message {
+  margin-top: 0.5rem;
+  color: var(--rose-500);
+}
+
+.order-summary {
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--rose-50);
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rose-100);
+}
+
+.order-item__image {
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.order-item__info {
+  flex: 1;
+  /* lets a long name shrink and show "..." */
+  min-width: 0;
+}
+
+.order-item .item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-item > .item-subtotal {
+  color: var(--rose-900);
+}
+
+.order-summary__total {
+  padding-top: 0.5rem;
+}
+
+/* ---------- Picture placeholder ---------- */
+/* used when a picture fails to load */
+img.is-missing {
+  background: var(--rose-100);
+  object-fit: contain;
+}
+
+/* ---------- Motion (only if the user has not asked for less) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .add-button,
+  .quantity__icon,
+  .remove-button,
+  .button-primary {
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+
+  .product-card__image {
+    transition: outline-color 0.2s;
+  }
+
+  /* runs every time one of these stops being hidden */
+  .add-button,
+  .quantity,
+  .cart__empty,
+  .cart__content {
+    animation: fade-in 0.25s ease;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Footer ---------- */
+.attribution {
+  padding: 1rem;
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 40rem) {
+  .page {
+    padding: 2.5rem;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .product-card__image {
+    aspect-ratio: 213 / 212;
+  }
+
+  .order-dialog {
+    width: 37rem;
+    max-width: calc(100% - 3rem);
+    margin: auto;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 70rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    padding-block: 5.5rem;
+  }
+
+  .product-card__image {
+    aspect-ratio: 251 / 240;
+  }
+}
+
+/* Wide enough for the full 1216px design width */
+@media (min-width: 80rem) {
+  .page {
+    padding-inline: 0;
+  }
+}

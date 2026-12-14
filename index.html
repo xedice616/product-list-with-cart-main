@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <title>Frontend Mentor | Product list with cart</title>
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- Products -->
+    <section class="products" aria-labelledby="products-title">
+      <h1 class="products__title" id="products-title">Desserts</h1>
+      <p class="products__error" id="products-error" role="alert" hidden>We couldn't load the products. Please refresh the page and try again.</p>
+      <ul class="product-list" id="product-list"></ul>
+    </section>
+
+    <!-- Shopping cart -->
+    <aside class="cart" aria-labelledby="cart-title">
+      <h2 class="cart__title" id="cart-title" tabindex="-1">
+        Your Cart (<span id="cart-count">0</span>)
+      </h2>
+
+      <div class="cart__empty" id="cart-empty">
+        <img src="./assets/images/illustration-empty-cart.svg" alt="" width="128" height="128">
+        <p>Your added items will appear here</p>
+      </div>
+
+      <div class="cart__content" id="cart-content" hidden>
+        <ul class="cart-list" id="cart-items"></ul>
+
+        <p class="cart__total">
+          <span>Order Total</span>
+          <strong class="total-price" id="cart-total">$0.00</strong>
+        </p>
+
+        <p class="cart__note">
+          <img src="./assets/images/icon-carbon-neutral.svg" alt="" width="21" height="20">
+          <span>This is a <strong>carbon-neutral</strong> delivery</span>
+        </p>
+
+        <button class="button-primary" id="confirm-button" type="button">Confirm Order</button>
+      </div>
+    </aside>
+
+    <!-- Announces cart changes to screen readers -->
+    <p class="visually-hidden" id="cart-status" role="status"></p>
+
+  </main>
+
+  <!-- Order confirmation -->
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title" aria-describedby="order-message">
+    <img src="./assets/images/icon-order-confirmed.svg" alt="" width="48" height="48">
+    <h2 class="order-dialog__title" id="order-title" tabindex="-1" autofocus>Order Confirmed</h2>
+    <p class="order-dialog__message" id="order-message">We hope you enjoy your food!</p>
+
+    <div class="order-summary">
+      <ul class="order-list" id="order-items"></ul>
+      <p class="order-summary__total">
+        <span>Order Total</span>
+        <strong class="total-price" id="order-total">$0.00</strong>
+      </p>
+    </div>
+
+    <button class="button-primary" id="new-order-button" type="button">Start New Order</button>
+  </dialog>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    <!-- TODO before submitting: put your own name and profile link here -->
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <!-- Product card: copied by script.js for every item in data.json -->
+  <template id="product-template">
+    <li>
+      <article class="product-card">
+        <div class="product-card__media">
+          <picture>
+            <source class="source-desktop" media="(min-width: 70rem)">
+            <source class="source-tablet" media="(min-width: 40rem)">
+            <img class="product-card__image" alt="">
+          </picture>
+
+          <button class="add-button" type="button" data-action="add">
+            <img src="./assets/images/icon-add-to-cart.svg" alt="" width="21" height="20">
+            Add to Cart
+          </button>
+
+          <div class="quantity" role="group" hidden>
+            <button class="quantity__button" type="button" data-action="decrease">
+              <span class="quantity__icon">
+                <svg width="10" height="2" viewBox="0 0 10 2" aria-hidden="true">
+                  <path fill="currentColor" d="M0 .375h10v1.25H0z"/>
+                </svg>
+              </span>
+            </button>
+            <span class="quantity__value">1</span>
+            <button class="quantity__button" type="button" data-action="increase">
+              <span class="quantity__icon">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path fill="currentColor" d="M10 4.375H5.625V0h-1.25v4.375H0v1.25h4.375V10h1.25V5.625H10z"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <p class="product-card__category"></p>
+        <h2 class="product-card__name"></h2>
+        <p class="product-card__price"></p>
+      </article>
+    </li>
+  </template>
+
+  <!-- One row of the cart -->
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <div>
+        <h3 class="item-name"></h3>
+        <p class="item-details">
+          <span class="item-quantity"></span>
+          <span class="item-unit-price"></span>
+          <span class="item-subtotal"></span>
+        </p>
+      </div>
+      <button class="remove-button" type="button">
+        <span class="remove-button__icon">
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+            <path fill="currentColor" d="M8.375 9.375 5 6 1.625 9.375l-1-1L4 5 .625 1.625l1-1L5 4 8.375.625l1 1L6 5l3.375 3.375z"/>
+          </svg>
+        </span>
+      </button>
+    </li>
+  </template>
+
+  <!-- One row of the confirmation dialog -->
+  <template id="order-item-template">
+    <li class="order-item">
+      <img class="order-item__image" alt="" width="48" height="48">
+      <div class="order-item__info">
+        <h3 class="item-name"></h3>
+        <p class="item-details">
+          <span class="item-quantity"></span>
+          <span class="item-unit-price"></span>
+        </p>
+      </div>
+      <p class="item-subtotal"></p>
+    </li>
+  </template>
+
+  <!-- onerror: shows the message if the script cannot run, e.g. when opened as a file -->
+  <script type="module" src="./script.js" onerror="document.getElementById('products-error').hidden = false"></script>
+
+</body>
+</html>

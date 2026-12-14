@@ -1,0 +1,10 @@
+{
+  "name": "product-list-with-cart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "node --test tests/e2e.js"
+  }
+}
